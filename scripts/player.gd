@@ -69,6 +69,7 @@ func _cylinder(parent: Node3D, radius: float, height: float, pos: Vector3, color
     mesh.height = height
     item.mesh = mesh
     item.position = pos
+    item.rotation.x = PI * 0.5
     var mat := StandardMaterial3D.new()
     mat.albedo_color = color
     mat.metallic = 0.82
@@ -79,6 +80,10 @@ func _cylinder(parent: Node3D, radius: float, height: float, pos: Vector3, color
 func _build_weapon_model() -> void:
     for child in weapon_root.get_children():
         child.queue_free()
+    _part(weapon_root, Vector3(0.15, 0.16, 0.32), Vector3(-0.18, -0.22, 0.08), Color(0.17, 0.19, 0.18))
+    _part(weapon_root, Vector3(0.15, 0.16, 0.32), Vector3(0.18, -0.22, 0.08), Color(0.17, 0.19, 0.18))
+    _part(weapon_root, Vector3(0.17, 0.12, 0.16), Vector3(-0.18, -0.20, -0.08), Color(0.07, 0.08, 0.075))
+    _part(weapon_root, Vector3(0.17, 0.12, 0.16), Vector3(0.18, -0.20, -0.08), Color(0.07, 0.08, 0.075))
     var steel := Color(0.075, 0.09, 0.105)
     var polymer := Color(0.12, 0.14, 0.13)
     var grip := Color(0.055, 0.065, 0.06)
@@ -224,6 +229,8 @@ func equip_weapon(next_weapon: String) -> void:
 
 func buy_weapon(next_weapon: String) -> bool:
     if not WEAPONS.has(next_weapon):
+        return false
+    if next_weapon == weapon_name:
         return false
     var price := int(WEAPONS[next_weapon].price)
     if money < price:
