@@ -39,12 +39,14 @@ func _ready() -> void:
     _add_box(Vector3(0.30, 0.40, 0.16), Vector3(0, 0.10, 0.21), armor_material)
 
 func _add_box(box_size: Vector3, pos: Vector3, material: Variant) -> void:
-    var surface: Material = material
+    var surface: Material
     if material is Color:
         var generated := StandardMaterial3D.new()
         generated.albedo_color = material
         generated.roughness = 0.9
         surface = generated
+    else:
+        surface = material
     var part := MeshInstance3D.new()
     var mesh := BoxMesh.new()
     mesh.size = box_size
