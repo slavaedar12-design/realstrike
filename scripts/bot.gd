@@ -38,13 +38,19 @@ func _ready() -> void:
     _add_box(Vector3(0.48, 0.07, 0.09), Vector3(0, 0.82, -0.16), Color(0.07, 0.10, 0.10))
     _add_box(Vector3(0.30, 0.40, 0.16), Vector3(0, 0.10, 0.21), armor_material)
 
-func _add_box(box_size: Vector3, pos: Vector3, material: Material) -> void:
+func _add_box(box_size: Vector3, pos: Vector3, material: Variant) -> void:
+    var surface: Material = material
+    if material is Color:
+        var generated := StandardMaterial3D.new()
+        generated.albedo_color = material
+        generated.roughness = 0.9
+        surface = generated
     var part := MeshInstance3D.new()
     var mesh := BoxMesh.new()
     mesh.size = box_size
     part.mesh = mesh
     part.position = pos
-    part.material_override = material
+    part.material_override = surface
     add_child(part)
 
 func _add_sphere(pos: Vector3, radius: float, color: Color) -> void:
