@@ -31,7 +31,7 @@ jobs:
         with:
           version: 4.3.0
           use-dotnet: false
-          export-templates: true
+          include-templates: true
       - name: Import project resources
         run: godot --headless --editor --path . --quit
       - name: Build Android APK
