@@ -229,8 +229,9 @@ func _build_hud() -> void:
 
 func _build_shop() -> void:
     shop_panel = PanelContainer.new()
-    shop_panel.position = Vector2(430, 125)
-    shop_panel.size = Vector2(420, 470)
+    var view_size := get_viewport().get_visible_rect().size
+    shop_panel.size = Vector2(minf(420.0, view_size.x - 28.0), minf(470.0, view_size.y - 36.0))
+    shop_panel.position = (view_size - shop_panel.size) * 0.5
     shop_panel.visible = false
     hud.add_child(shop_panel)
     var column := VBoxContainer.new()
@@ -251,11 +252,11 @@ func _build_shop() -> void:
     _shop_item(column, "Снайперская винтовка — $2200", "Sniper", 2200)
     var ammo_button := Button.new()
     ammo_button.text = "Патроны +2 магазина — $150"
-    ammo_button.pressed.connect(func(): player.buy_ammo(); _refresh_hud())
+    ammo_button.pressed.connect(_buy_ammo)
     column.add_child(ammo_button)
     var armor_button := Button.new()
     armor_button.text = "Броня 100 — $650"
-    armor_button.pressed.connect(func(): player.buy_armor(); _refresh_hud())
+    armor_button.pressed.connect(_buy_armor)
     column.add_child(armor_button)
     var close_button := Button.new()
     close_button.text = "ЗАКРЫТЬ"
@@ -265,8 +266,33 @@ func _build_shop() -> void:
 func _shop_item(parent: VBoxContainer, label_text: String, weapon: String, _price: int) -> void:
     var button := Button.new()
     button.text = label_text
-    button.pressed.connect(func(): player.buy_weapon(weapon); _refresh_hud())
+    button.pressed.connect(_buy_weapon.bind(weapon))
     parent.add_child(button)
+
+func _buy_weapon(weapon: String) -> void:
+    if not player.buy_weapon(weapon):
+        _show_notice("Недостаточно денег или оружие уже выбрано")
+    _refresh_hud()
+
+func _buy_ammo() -> void:
+    if not player.buy_ammo():
+        _show_notice("Недостаточно денег на патроны")
+    _refresh_hud()
+
+func _buy_armor() -> void:
+    if not player.buy_armor():
+        _show_notice("Недостаточно денег или броня уже полная")
+    _refresh_hud()
+
+func _show_notice(message: String) -> void:
+    var notice := Label.new()
+    notice.text = message
+    notice.position = Vector2(420, 80)
+    notice.add_theme_color_override("font_color", Color(1.0, 0.78, 0.35))
+    hud.add_child(notice)
+    var tween := create_tween()
+    tween.tween_interval(1.4)
+    tween.tween_callback(notice.queue_free)
 
 func _toggle_shop() -> void:
     shop_open = not shop_open
