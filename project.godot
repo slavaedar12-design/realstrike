@@ -2,6 +2,7 @@ config_version=5
 
 [application]
 config/name="REAL STRIKE"
+config/icon="res://icon.svg"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/description="Mobile 3D FPS prototype"
@@ -17,6 +18,7 @@ window/handheld/orientation=5
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.055, 0.075, 0.10, 1)
 
 [input]
